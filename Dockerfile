@@ -1,7 +1,7 @@
 # Build the SPA, then serve it from the Node server in server/: static files always; with
 # accounts configured, also login and the state API over SQLite in $DATA_DIR (PLAN-accounts §3).
 # Pinned to 22.23: node:sqlite's API is still "active development" and the pin absorbs it.
-FROM node:26.15-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS build
+FROM node:26.15-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -10,7 +10,7 @@ COPY public ./public
 COPY src ./src
 RUN npm run build
 
-FROM node:26.15-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS runtime
+FROM node:26.15-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS runtime
 # NODE_OPTIONS: node:sqlite prints an ExperimentalWarning on every start in 22.x; the pin above
 # is the deliberate acceptance of that API, so the warning is noise in the logs.
 ENV NODE_ENV=production \
